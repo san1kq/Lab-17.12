@@ -13,7 +13,7 @@ double area_triangle(int a) {
 }
 
 void print_parameters(int a, char sym) {
-	printf("Фигура: прямоугольный(перевернутый)треугольник.Контур\n");
+	printf("\nФигура: прямоугольный(перевернутый)треугольник.Контур\n");
 	printf("Сторона а = %d\n", a);
 	printf("Символ отрисовки: %c\n", sym);
 }
@@ -60,7 +60,7 @@ int main() {
 
 		switch (choice) {
 		case 1:
-			printf("Введите сторону а: ");
+			printf("\nВведите сторону а: ");
 			scanf_s("%d", &a);
 			printf("Введите символ для отрисовки: ");
 			scanf_s(" %c", &sym, 1);
@@ -70,7 +70,7 @@ int main() {
 				printf("\n");
 				draw_triangle(a, sym);
 			} else {
-				printf("Недопустимые параметры!\n");
+				printf("\nНедопустимые параметры!\n");
 			}
 			break;
 		case 3:
@@ -78,24 +78,24 @@ int main() {
 			break;
 		case 4:
 			if (validate_parameters(a) == 1) {
-				printf("Параметры допустимы.\n");
+				printf("\nПараметры допустимы.\n");
 			}
 			else {
-				printf("Недопустимые параметры!\n");
+				printf("\nНедопустимые параметры!\n");
 			}
 			break;
 		case 5:
 			if (validate_parameters(a) == 1) {
-				printf("Площадь треугольника: %.2f\n", area_triangle(a));
+				printf("\nПлощадь треугольника: %.2f\n", area_triangle(a));
 			} else {
-				printf("Недопустимые параметры!\n");
+				printf("\nНедопустимые параметры!\n");
 			}
 			break;
 		case 0:
-			printf("Выход из программы.\n");
+			printf("\nВыход из программы.\n");
 			break;
 		default:
-			printf("Неверный пункт меню.\n");
+			printf("\nНеверный пункт меню.\n");
 		}
 	} while (choice != 0);
 	
