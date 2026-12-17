@@ -1,0 +1,107 @@
+#include <stdio.h>
+#include <locale.h>
+
+int validate_parameters(int a);
+double area_triangle(int a);
+void print_parameters(int a, char sym);
+void draw_triangle(int a, char sym);
+
+int main() {
+	setlocale(LC_CTYPE, "rus");
+
+	int a, choice;
+	char sym;
+
+	printf("Введите длину стороны а: ");
+	scanf_s("%d", &a);
+
+	printf("Введите символ для отрисовки: ");
+	scanf_s(" %c", &sym , 1);
+
+	do {
+		printf("\n Это все о прямоугольном перевернутом треугольнике\n\n");
+		printf("1. Задать параметры фигуры\n");
+		printf("2. Нарисовать фигуру\n");
+		printf("3. Вывести параметры\n");
+		printf("4. Проверить параметры\n");
+		printf("5. Вычислить площадь\n");
+		printf("0. Выход\n\n");
+		
+		printf("Выберите действие: ");
+		scanf_s("%d", &choice);
+
+		switch (choice) {
+		case 1:
+			printf("\nВведите сторону а: ");
+			scanf_s("%d", &a);
+			printf("Введите символ для отрисовки: ");
+			scanf_s(" %c", &sym, 1);
+			break;
+		case 2:
+			if (validate_parameters(a) == 1) {
+				printf("\n");
+				draw_triangle(a, sym);
+			} else {
+				printf("\nНедопустимые параметры!\n");
+			}
+			break;
+		case 3:
+			print_parameters(a, sym);
+			break;
+		case 4:
+			if (validate_parameters(a) == 1) {
+				printf("\nПараметры допустимы.\n");
+			}
+			else {
+				printf("\nНедопустимые параметры!\n");
+			}
+			break;
+		case 5:
+			if (validate_parameters(a) == 1) {
+				printf("\nПлощадь треугольника: %.2f\n", area_triangle(a));
+			} else {
+				printf("\nНедопустимые параметры!\n");
+			}
+			break;
+		case 0:
+			printf("\nВыход из программы.\n");
+			break;
+		default:
+			printf("\nНеверный пункт меню.\n");
+		}
+	} while (choice != 0);
+	
+	return 0;
+}
+int validate_parameters(int a) {
+	if (a > 0) {
+		return 1;
+
+	}return 0;
+}
+
+double area_triangle(int a) {
+	return (a * a) / 2.0;
+}
+
+void print_parameters(int a, char sym) {
+	printf("\nФигура: прямоугольный(перевернутый)треугольник.\n");
+	printf("Сторона а = %d\n", a);
+	printf("Символ отрисовки: %c\n", sym);
+}
+
+void draw_triangle(int a, char sym) {
+	int width = 2 * a - 1;
+
+	for (int i = 0; i < a; i++) {
+		for (int j = 0; j < width; j++) {
+			if (i == 0 || j == i || j == width - 1 - i) {
+				printf("%c ", sym);
+			}
+			else {
+				printf("  ");
+			}
+		}
+		printf("\n");
+	}
+}
